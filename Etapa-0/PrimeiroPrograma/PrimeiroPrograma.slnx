@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../ConversaoSegura/ConversaoSegura.csproj" Id="007c1be2-3469-4e17-850b-87d2cdd985aa" />
   <Project Path="../EntradaEConversao/EntradaEConversao.csproj" Id="05f6b85f-cd9d-4586-91a9-dbaf67f609b4" />
   <Project Path="../Variaveis-TiposDeDados/Variaveis-TiposDeDados.csproj" Id="573e9172-72bd-4acf-b2ea-c48b44cd9182" />
   <Project Path="PrimeiroPrograma.csproj" />
