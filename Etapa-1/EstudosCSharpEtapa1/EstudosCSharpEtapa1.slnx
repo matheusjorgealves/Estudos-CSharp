@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="../Condicionais/Condicionais.csproj" />
   <Project Path="../Repeticoes/Repeticoes.csproj" Id="1a71c035-086f-48a7-a0b6-ea5464cb4050" />
+  <Project Path="../Validacoes/Validacoes.csproj" Id="697e784d-8aad-4ded-8a1b-2fe634883825" />
   <Project Path="ConversaoSegura.csproj" />
 </Solution>
