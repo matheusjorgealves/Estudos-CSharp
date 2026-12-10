@@ -4,6 +4,7 @@
   <Project Path="../Condicionais/Condicionais.csproj" />
   <Project Path="../ConsultaListaDeMateriais/ConsultaListaDeMateriais.csproj" Id="dda51c10-31a0-4d88-afc1-2f4c76b6be3f" />
   <Project Path="../ListaMateriais/ListaMateriais.csproj" Id="ee33f620-e4de-4610-93c2-92e631a082d9" />
+  <Project Path="../ProcessamentoPedidos-Metodos/ProcessamentoPedidos-Metodos.csproj" Id="5ff3ac0c-f82e-41db-ba99-1d0529a54684" />
   <Project Path="../Repeticoes/Repeticoes.csproj" Id="1a71c035-086f-48a7-a0b6-ea5464cb4050" />
   <Project Path="../Validacoes/Validacoes.csproj" Id="697e784d-8aad-4ded-8a1b-2fe634883825" />
   <Project Path="ConversaoSegura.csproj" />
