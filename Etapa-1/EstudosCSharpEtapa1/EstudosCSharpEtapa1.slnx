@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="../Arrays/Arrays.csproj" Id="7e9a07de-b66b-46b9-9182-7b1a55b870ef" />
   <Project Path="../CadastroFornecedores-Dictionary/CadastroFornecedores-Dictionary.csproj" Id="7d68f525-500e-4d30-963a-07d2621bc3c5" />
+  <Project Path="../CadastroProdutosPOO/CadastroProdutosPOO.csproj" Id="26e0e187-c651-4da2-9c11-e186cdf65234" />
   <Project Path="../Condicionais/Condicionais.csproj" />
   <Project Path="../ConsultaListaDeMateriais/ConsultaListaDeMateriais.csproj" Id="dda51c10-31a0-4d88-afc1-2f4c76b6be3f" />
   <Project Path="../ListaMateriais/ListaMateriais.csproj" Id="ee33f620-e4de-4610-93c2-92e631a082d9" />
