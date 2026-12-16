@@ -8,6 +8,7 @@
   <Project Path="../ListaMateriais/ListaMateriais.csproj" Id="ee33f620-e4de-4610-93c2-92e631a082d9" />
   <Project Path="../LocacaoEquipamentos-ComposicaoClasses/LocacaoEquipamentos-ComposicaoClasses.csproj" Id="9ff467fd-f35f-4427-829a-25eb40450984" />
   <Project Path="../ProcessamentoPedidos-Metodos/ProcessamentoPedidos-Metodos.csproj" Id="5ff3ac0c-f82e-41db-ba99-1d0529a54684" />
+  <Project Path="../ProdutoMaisCaro/ProdutoMaisCaro.csproj" Id="70d2f876-dffb-4a7a-9816-a5da04a8fe5d" />
   <Project Path="../RegistroMedicoesObraPOO-TryCatch/RegistroMedicoesObraPOO-TryCatch.csproj" Id="48d09ab8-c062-45ae-abe7-5aaa15f372de" />
   <Project Path="../Repeticoes/Repeticoes.csproj" Id="1a71c035-086f-48a7-a0b6-ea5464cb4050" />
   <Project Path="../Validacoes/Validacoes.csproj" Id="697e784d-8aad-4ded-8a1b-2fe634883825" />
