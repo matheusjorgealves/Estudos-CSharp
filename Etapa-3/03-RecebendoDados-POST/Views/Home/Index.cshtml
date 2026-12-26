@@ -1,0 +1,15 @@
+﻿@{
+    
+}
+
+<div class="text-center">
+    <h1 class="display-4">@ViewData["pagina"]</h1> <!-- título com Razor -->
+
+    <form method="post" action="Saudacoes/"> <!-- formulário post -->
+        <label for="nome">Nome:</label>
+        <input type="text" name="nome" id="nome" required>
+        <br/> <br/> <!-- quebra de linha -->
+
+        <button type="submit">Enviar</button> <!-- botão para enviar -->
+    </form>
+</div>
