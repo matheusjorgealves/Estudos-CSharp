@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../01-ExibindoInformacoes/01-ExibindoInformacoes.csproj" Id="1e05ab29-fb85-414c-b342-7c50eb551eeb" />
+  <Project Path="../02-ExibindoInformacoes-ViewData/02-ExibindoInformacoes-ViewData.csproj" Id="77db8b08-5fd0-49d0-b500-31c57b5bdfb2" />
   <Project Path="Etapa3-ASP.NETCoreMVC.csproj" />
 </Solution>

@@ -1,0 +1,13 @@
+﻿@{
+    
+}
+
+<div class="text-center">
+    <!-- View Data é uma forma de direcionar um valor para uma chave, depois disso, 
+    basta se referir a chave. A definição dos valores e das chaves está no controller --> 
+
+    <h1 class="display-4">@ViewData["titulo"]</h1>
+    <h2>Sistema: @ViewData["sistema"]</h2>
+    <p>Olá, @ViewData["funcionarioNome"]</p>
+    <p>@ViewData["mensagem"]</p>
+</div>
