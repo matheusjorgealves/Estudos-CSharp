@@ -1,0 +1,19 @@
+﻿@{
+
+}
+<h1>@ViewData["pagina"]</h1>
+
+@if (ViewData["nome"] is null || ViewData["descricao"] is null)
+{
+    <p>@ViewData["mensagem"]</p>
+    <p>Você não informou nenhum nome e nenhuma descrição, volte para a página inicial e preencha o formulário</p>
+} else
+{
+    <!-- exibição dos dados com Razor -->
+    <p>@ViewData["mensagem"]</p>
+    <p>Nome informado: @ViewData["nome"]</p>
+    <p>Descrição do serviço prestado informada: @ViewData["descricao"]</p>
+}
+
+<!-- navegação para a Home -->
+<p> <a href="../../">Clique aqui</a> para voltar para a página inicial</p>
