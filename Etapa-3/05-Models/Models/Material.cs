@@ -29,8 +29,10 @@
             set { _estoque = value; }
         }
 
-        // construtor da class
-        public Material(string nome, decimal preco, int estoque)
+        // construtores da class
+        public Material() { } // construtor sem parâmetros, necessário para o Model Binding
+
+        public Material(string nome, decimal preco, int estoque) // construtor com parâmetros
         {
             // propriedades recebem os valores
             Nome = nome;
