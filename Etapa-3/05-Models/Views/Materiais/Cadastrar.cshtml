@@ -8,22 +8,53 @@
 
 <p>@ViewData["mensagem"]</p>
 
-<form method="post" action="/Materiais/Cadastrar">
-    <label for="nome">Nome:</label>
-    <input type="text" id="nome" name="Nome" required/>
-    <br /> <br />
+@if (Model is null) // se o objeto for null 
+{
+    <form method="post" action="/Materiais/Cadastrar">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="Nome" required/>
+        <br /> <br />
 
-    <label for="preco">Preço:</label>
-    <input type="number" id="preco" name="Preco" step="0.01" required/>
-    <br /> <br />
+        <label for="preco">Preço:</label>
+        <input type="number" id="preco" name="Preco" step="0.01" required/>
+        <br /> <br />
 
-    <label for="estoque">Estoque:</label>
-    <input type="number" id="estoque" name="Estoque" step="1" required/>
-    <br /> <br />
+        <label for="estoque">Estoque:</label>
+        <input type="number" id="estoque" name="Estoque" step="1" required/>
+        <br /> <br />
 
-    <button type="submit">Enviar</button>
-    <br />
-</form>
+        <button type="submit">Enviar</button>
+        <br />
+    </form>
+} else // se o objeto for not null
+{
+    <form method="post" action="/Materiais/Cadastrar">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="Nome" required value="@Model.Nome" />
+        <br /> <br />
+
+        <label for="preco">Preço:</label>
+        <input type="number" id="preco" name="Preco" step="0.01" required value="@Model.Preco" />
+        <br /> <br />
+
+        <label for="estoque">Estoque:</label>
+        <input type="number" id="estoque" name="Estoque" step="1" required value="@Model.Estoque" />
+        <br /> <br />
+
+        <button type="submit">Enviar</button>
+        <br />
+    </form>
+
+    // Tag Helpers são formas de trabalhar com formulários e mensagens de validação
+
+    /* exibindo mensagens de validações relacionadas às propriedades
+    <span asp-validation-for="Nome"></span>
+    <span asp-validation-for="Preco"></span>
+    <span asp-validation-for="Estoque"></span> */
+
+    // exibindo resumo dos erros
+    <div asp-validation-summary="All"></div>
+}
 
 <p> <a href="../../">Clique aqui</a> para retornar para a página inicial</p>
 <p> <a href="Index">Clique aqui</a> para visualizar a página de exibição do material</p>

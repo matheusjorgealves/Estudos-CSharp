@@ -18,7 +18,15 @@ namespace _05_Models.Controllers
         [HttpPost]
         public IActionResult Cadastrar(Material material)
         {
-            return View("Index", material); // retorna a View Index com o parâmetro de material
+            ViewData["pagina"] = "Cadastro de material";
+            ViewData["mensagem"] = "Verifique os dados inseridos!";
+
+            if (ModelState.IsValid) // ModelState serve para validar o estado das validações da Model
+            {
+                return View("Index", material); // retorna a View Index com o parâmetro de material
+            }
+
+            return View(material); // retorna a View com o parâmetro de material
         } 
 
         public IActionResult Index() // action do index que está na View
