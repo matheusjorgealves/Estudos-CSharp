@@ -2,6 +2,9 @@
 {
     public class Material // declaração da class
     {
+        // é possível utilizar apenas propriedades, pois dessa forma, são criados campos, de forma automática
+        // a sintaxe é a mesma de uma propriedade comum: public string Nome { get; set; }
+
         // campos da class
         private string _nome;
         private decimal _preco;
