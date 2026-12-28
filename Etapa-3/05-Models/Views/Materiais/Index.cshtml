@@ -1,14 +1,22 @@
-﻿@using _05_Models.Models // using necessário para fazer o compilador entender o que eu estou utilizando
-@model Material // usando uma model, essa model chama-se Material
+﻿@using _05_Models.Models 
+
+<!-- A View está aceitando receber um objeto que pode ser null -->
+@model Material? // a View pode declarar o tipo de Model que ela espera receber, nesse caso, o tipo é Material
 
 @{
     
 }
 
-<h1>@ViewData["pagina"]</h1>
+@if (Model is null) // se o objeto for null
+{
+    <p>Nenhum material foi passado para a View</p>
+} else
+{
+    <h1>@ViewData["pagina"]</h1>
 
-<h2>Material: @Model.Nome</h2> <!-- é possível utilizar model para se referir ao objeto -->
-<p>Preço: @Model.Preco</p>
-<p>Estoque: @Model.Estoque</p>
+    <h2>Material: @Model.Nome</h2> <!-- é possível utilizar model para se referir ao objeto -->
+    <p>Preço: @Model.Preco</p>
+    <p>Estoque: @Model.Estoque</p>
 
-<p> <a href="../../">Clique aqui</a> para retornar para a página inicial</p>
+    <p> <a href="../../">Clique aqui</a> para retornar para a página inicial</p>
+}
