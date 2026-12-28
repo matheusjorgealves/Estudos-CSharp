@@ -8,6 +8,8 @@ namespace _05_Models.Controllers
     {
         public IActionResult Index()
         {
+            ViewData["pagina"] = "Página inicial";
+
             return View();
         }
 
