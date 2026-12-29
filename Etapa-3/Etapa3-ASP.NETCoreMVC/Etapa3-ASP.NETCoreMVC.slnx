@@ -3,6 +3,7 @@
   <Project Path="../02-ExibindoInformacoes-ViewData/02-ExibindoInformacoes-ViewData.csproj" Id="77db8b08-5fd0-49d0-b500-31c57b5bdfb2" />
   <Project Path="../03-RecebendoDados-POST/03-RecebendoDados-POST.csproj" Id="1010b229-08db-4696-b856-7990187bd4e0" />
   <Project Path="../04-ValidacoesDeFormulario/04-ValidacoesDeFormulario.csproj" Id="648091a2-e636-4d4a-9274-7db5880646a5" />
+  <Project Path="../05-Models-Praticando/05-Models-Praticando.csproj" Id="daf96486-afe4-4e37-b348-c6ba4d3ca80c" />
   <Project Path="../05-Models/05-Models.csproj" Id="decac3be-9438-442a-91bc-b7c54e55abfd" />
   <Project Path="Etapa3-ASP.NETCoreMVC.csproj" />
 </Solution>
