@@ -38,7 +38,7 @@ namespace _05_Models_Praticando.Controllers
 
         public IActionResult Index()
         {
-            ViewData["pagina"] = "Página inicial";
+            ViewData["pagina"] = "Página inicial dos cursos";
             ViewData["mensagem"] = "Utilize essa página para navegar pelo site";
 
             return View();

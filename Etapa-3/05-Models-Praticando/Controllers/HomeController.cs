@@ -8,6 +8,9 @@ namespace _05_Models_Praticando.Controllers
     {
         public IActionResult Index()
         {
+            ViewData["pagina"] = "Página inicial";
+            ViewData["mensagem"] = "Esse site possui funcionalidades de cadastramento e exibição de cursos";
+
             return View();
         }
 
