@@ -1,0 +1,38 @@
+﻿@model Cursos // utilizando a model Cursos
+
+<h1>@ViewData["pagina"]</h1>
+
+@if (Model.Nome is null) // não funciona, preciso entender como fazer a diferenciação do get e post aqui, eu queria 
+// fazer com que esse página só fosse acessada se um novo curso fosse cadastrado, queria restringir o acesso dela a isso
+{
+    <p>Vá para a tela de cadastro de cursos e cadsatre um curso!</p>
+} else
+{
+    <p>@ViewData["mensagem"]</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Carga horária</th>
+                <th>Valor da matrícula</th>
+                <th>Vagas</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>@Model.Nome</td>
+                <td>@Model.Descricao</td>
+                <td>@Model.Horas</td>
+                <td>@Model.Matricula</td>
+                <td>@Model.Vagas</td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+<p><a asp-controller="Cursos" asp-action="Cadastrar">Clique aqui</a> para navegar para a página de cadastro de cursos</p>
+<p><a asp-controller="Cursos" asp-action="Exibir">Clique aqui</a> para navegar para a página de exibição de cursos</p>
+<p><a asp-controller="Cursos" asp-action="Index">Clique aqui</a> para navegar para a página principal dos cursos</p>
