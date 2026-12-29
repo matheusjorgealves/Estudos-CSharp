@@ -19,11 +19,19 @@ namespace _05_Models_Praticando.Controllers
         {
             if (ModelState.IsValid) // se o Model Binding conseguir criar o objeto
             {
-                return View("Exibir", curso);
+                return RedirectToAction("ExibirCurso", curso);
             }
 
             ViewData["pagina"] = "Cadastrar Cursos";
             ViewData["mensagem"] = "Confira os dados inseridos no formulário";
+
+            return View(curso);
+        }
+
+        public IActionResult ExibirCurso(Cursos curso)
+        {
+            ViewData["pagina"] = $"Página de exibição do {curso.Nome}";
+            ViewData["mensagem"] = $"Curso foi cadastrado com sucesso";
 
             return View(curso);
         }
