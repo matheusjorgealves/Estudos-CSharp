@@ -1,0 +1,57 @@
+﻿@model ExibirViewModel // utilizando um ViewModel com lista de produtos e um índice
+
+<h1>@ViewData["pagina"]</h1>
+<p>@ViewData["mensagem"]</p>
+<p>@ViewData["quantidadeProdutos"]</p>
+
+@if (Model.Produtos.Count > 0) // se houver produto cadastrado
+{
+    var indiceVerdadeiro = Model.Produtos.Count - 1;
+
+    // se o método da requisição for get o formulário terá um value no campo Indice de 0
+    if (Model.Indice == -1)
+    {
+        <form asp-controller="Produtos" asp-action="Exibir" method="post">
+            <label asp-for="Indice">Índice</label>
+            <input asp-for="Indice" type="number" min="0" max="@indiceVerdadeiro" step="1" value="0"/>
+            <br /> <br />
+
+            <button type="submit">Consultar produto</button>
+        </form>
+    } else
+    {
+        <form asp-controller="Produtos" asp-action="Exibir" method="post">
+            <label asp-for="Indice">Índice</label>
+            <input asp-for="Indice" type="number" min="0" max="@indiceVerdadeiro" step="1" />
+            <br /> <br />
+
+            <button type="submit">Consultar produto</button>
+        </form>
+    }
+
+    // se o índice for -1 significa que ninguém inseriu nenhum índice
+    @if (Model.Indice >= 0 && Model.Indice <= indiceVerdadeiro) 
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.Produtos[Model.Indice].Nome</td>
+                    <td>@Model.Produtos[Model.Indice].Descricao</td>
+                    <td>@Model.Produtos[Model.Indice].Preco</td>
+                    <td>@Model.Produtos[Model.Indice].Estoque</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+}
+
+<p><a asp-controller="Produtos" asp-action="Index">Página inicial dos produtos</a></p>
+<p><a asp-controller="Produtos" asp-action="Cadastrar">Cadastramento de produtos</a></p>
