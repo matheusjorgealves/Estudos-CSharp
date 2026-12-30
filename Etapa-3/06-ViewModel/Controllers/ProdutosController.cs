@@ -45,6 +45,51 @@ namespace _06_ViewModel.Controllers
             return View();
         }
 
+        [HttpGet]
+        public IActionResult Exibir()
+        {
+            // instanciando um objeto
+            ExibirViewModel viewModel = new ExibirViewModel
+            {
+                Produtos = produtos,
+                Indice = -1
+            };
+
+            ViewData["pagina"] = "Exibição de produtos";
+            ViewData["mensagem"] = "Insira o índice do produto que deseja consultar";
+            ViewData["quantidadeProdutos"] = "Nenhum produto cadastrado";
+
+            if (produtos.Count > 0)
+            {
+                ViewData["quantidadeProdutos"] = $"Quantidade de produtos cadastrados {produtos.Count}";
+            }
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        public IActionResult Exibir(int Indice)
+        {
+            ViewData["pagina"] = "Exibição de produtos";
+            ViewData["mensagem"] = "Confira o índice informado";
+            ViewData["quantidadeProdutos"] = $"Quantidade de produtos cadastrados {produtos.Count}";
+
+            // instanciando um objeto ViewModel
+            ExibirViewModel viewModel = new ExibirViewModel()
+            {
+                Produtos = produtos,
+                Indice = Indice
+            };
+
+            // se o índice for válido
+            if (Indice >= 0 && Indice <= produtos.Count - 1)
+            {
+                ViewData["mensagem"] = $"Produto de nome: {viewModel.Produtos[Indice].Nome}, sendo consultado!";
+            }
+
+            return View(viewModel);
+        }
+
         public IActionResult Index()
         {
             // vou manter a lista aqui pois quero que ela seja recriada toda vez que alguém acesse a View Index
