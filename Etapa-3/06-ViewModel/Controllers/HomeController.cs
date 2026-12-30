@@ -8,6 +8,9 @@ namespace _06_ViewModel.Controllers
     {
         public IActionResult Index()
         {
+            ViewData["pagina"] = "Página inicial";
+            ViewData["mensagem"] = "Esse site permite cadastrar e consultar produtos";
+
             return View();
         }
 
