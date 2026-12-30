@@ -8,6 +8,43 @@ namespace _06_ViewModel.Controllers
         // lista de produtos pertencente a Class, além disso, ela não reinicializa a cada requisição
         public static readonly List<Produto> produtos = [];
 
+        [HttpGet]
+        public IActionResult Cadastrar()
+        {
+            ViewData["pagina"] = "Página de cadastramento de produtos";
+            ViewData["mensagem"] = "Preencha o formuláio com dados válidos para cadastrar um produto";
+
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Cadastrar(Produto produto)
+        {
+            ViewData["pagina"] = "Página de cadastramento de produtos";
+
+            // se o estado objeto for válido
+            if (ModelState.IsValid)
+            {
+                // adiciona o objeto à lista
+                produtos.Add(produto);
+
+                // retorna a View ExibirProduto utilizando o produto como argumento
+                return View("ExibirProduto", produto);
+            }
+
+            ViewData["mensagem"] = "Verifique os dados inseridos no formulário!";
+
+            return View(produto);
+        }
+
+        public IActionResult ExibirProduto()
+        {
+            ViewData["pagina"] = "Página de exibição do produto cadastrado";
+            ViewData["mensagem"] = "Produto cadastrado com sucesso";
+            
+            return View();
+        }
+
         public IActionResult Index()
         {
             // vou manter a lista aqui pois quero que ela seja recriada toda vez que alguém acesse a View Index

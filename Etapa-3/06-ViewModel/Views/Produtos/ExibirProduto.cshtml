@@ -1,0 +1,35 @@
+﻿@model Produto // utilizando a Class Produto
+
+<h1>@ViewData["pagina"]</h1>
+<p>@ViewData["mensagem"]</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Nome</td>
+            <td>@Model.Descricao</td>
+            <td>@Model.Preco</td>
+            <td>@Model.Estoque</td>
+        </tr>
+    </tbody>
+</table>
+
+@if (Model.EstoqueBaixo())
+{
+    <p>Estoque do produto cadastrado está baixo</p>
+} else
+{
+    <p>Estoque do produto cadastrado está regular</p>
+}
+
+<p><a asp-controller="Produtos" asp-action="Cadastrar">Cadastramento de produtos</a></p>
+<p><a asp-controller="Produtos" asp-action="Exibir">Exibição de produtos</a></p>
+<p><a asp-controller="Produtos" asp-action="Index">Página inicial dos produtos</a></p>
