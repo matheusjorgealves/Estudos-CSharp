@@ -1,20 +1,29 @@
-﻿@model Cursos;
+﻿@model List<Cursos> // utilizando uma lista de cursos
 
 <h1>@ViewData["pagina"]</h1>
 
 <p>@ViewData["mensagem"]</p>
 
-<table>
-    <thead>
-        <tr>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-        </tr>
-    </thead>
-</table>
+<!-- se houver algum item na lista-->
+@if (Model.Count > 0)
+{
+    <p>Cursos cadastrados: @Model.Count</p>
 
+    <form asp-controller="Cursos" asp-action="Exibir" method="post">
+        <!-- escolha do curso -->
+        <label for="escolha">Insira o índice do curso que gostaria de visualizar:</label>
+        <input type="number" name="escolha" id="escolha" min="0" max="@Model.Count" required step="1"/>
+        <br /> <br />
+
+        <!-- button enviar -->
+        <button type="submit">Enviar</button>
+        <br /> <br />
+    </form>
+
+} else
+{
+    <p>Nenhum curso cadastrado. Cadastre um curso para visualizá-lo.</p>
+}
+           
 <p><a asp-controller="Cursos" asp-action="Cadastrar">Clique aqui</a> para navegar para a página de cadastro de cursos</p>
 <p><a asp-controller="Cursos" asp-action="Index">Clique aqui</a> para voltar para a página inicial dos cursos</p>
