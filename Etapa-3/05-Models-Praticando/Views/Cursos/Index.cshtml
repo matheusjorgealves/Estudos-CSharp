@@ -1,6 +1,16 @@
-﻿<h1>@ViewData["pagina"]</h1>
+﻿@model List<Cursos> // utilizando a lista de cursos
+
+<h1>@ViewData["pagina"]</h1>
 
 <p>@ViewData["mensagem"]</p>
+
+@if (Model.Count > 0)
+{
+    <p>Cursos cadastrados: @Model.Count</p>
+} else
+{
+    <p>Nenhum curso foi cadastrado</p>
+}
 
 <!-- navegação com Tag Helpers -->
 <p><a asp-controller="Cursos" asp-action="Cadastrar">Clique aqui</a> para navegar para a página de cadastro de cursos</p>
