@@ -5,7 +5,7 @@ namespace _06_ViewModel.Controllers
 {
     public class ProdutosController : Controller
     {
-        // lista de produtos
+        // lista de produtos pertencente a Class, além disso, ela não reinicializa a cada requisição
         public static readonly List<Produto> produtos = [];
 
         public IActionResult Index()
@@ -25,18 +25,27 @@ namespace _06_ViewModel.Controllers
                 ViewData["quantidadeProdutos"] = $"Quantidade de produtos cadastrados: {produtos.Count}";
 
                 int c = 0;
+
+                // percorrendo os produtos e verificando quais possuem níveis baixos no estoque
                 foreach (Produto produto in produtos)
                 {
                     if (produto.EstoqueBaixo())
                     {
-                        indicesEstoqueBaixo.Add(c);
+                        indicesEstoqueBaixo.Add(c); // adiciona o produto à lista
                     }
 
                     c++;
                 }
             }
 
-            return View();
+            // instanciando o objeto da ViewModel
+            var viewModel = new IndexViewModel
+            {
+                Produtos = produtos,
+                IndicesEstoqueBaixo = indicesEstoqueBaixo
+            };
+
+            return View(viewModel); // retorna a ViewModel
         }
     }
 }
