@@ -1,0 +1,19 @@
+﻿@model IndexViewModel // utilizando uma ViewModel para exibir os dados na View
+
+<h1>@ViewData["pagina"]</h1>
+<p>@ViewData["mensagem"]</p>
+<p>@ViewData["quantidadeProdutos"]</p>
+
+<!-- se não houver nenhum produto com o estoque baixo -->
+@if (Model.Produtos.Count > 0 && Model.IndicesEstoqueBaixo.Count == 0)
+{
+    <p>Nenhum produto cadastrado possui estoque baixo</p>
+} else if (Model.Produtos.Count > 0 && Model.IndicesEstoqueBaixo.Count > 0)
+{
+    @foreach (int indice in Model.IndicesEstoqueBaixo)
+    {
+        <p>Produto de índice: @indice está com estoque baixo</p>
+    }
+}
+
+<p><a asp-controller="Home" asp-action="Index">Página inicial</a></p>
