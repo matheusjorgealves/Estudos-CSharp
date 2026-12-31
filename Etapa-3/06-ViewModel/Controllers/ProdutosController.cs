@@ -95,6 +95,9 @@ namespace _06_ViewModel.Controllers
             // vou manter a lista aqui pois quero que ela seja recriada toda vez que alguém acesse a View Index
             List<int> indicesEstoqueBaixo = [];
 
+            // essa variável poderá mudar de valor a cada requisição
+            decimal valorEstoque = Produto.ValorEstoque(produtos);
+
             ViewData["pagina"] = "Página inicial dos produtos";
             ViewData["mensagem"] = "Confira informações gerais dos produtos";
 
@@ -105,6 +108,7 @@ namespace _06_ViewModel.Controllers
             } else
             {
                 ViewData["quantidadeProdutos"] = $"Quantidade de produtos cadastrados: {produtos.Count}";
+                ViewData["valorEstoque"] = $"Valor total do estoque de todos os produtos: {valorEstoque:C}";
 
                 int c = 0;
 
