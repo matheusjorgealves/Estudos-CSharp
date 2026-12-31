@@ -90,6 +90,47 @@ namespace _06_ViewModel.Controllers
             return View(viewModel);
         }
 
+        [HttpGet]
+        public IActionResult Excluir()
+        {
+            ViewData["pagina"] = "Exclusão de produtos";
+            ViewData["mensagem"] = "Preencha o formulário com dados válidos para excluir um produto";
+
+            // instanciando o objeto da classe ViewModel
+            ExcluirViewModel viewModel = new ExcluirViewModel
+            {
+                Produtos = produtos,
+                Indice = -1
+            };
+
+            return View(viewModel); // retorna a View com o conteúdo da ViewModel
+        }
+
+        [HttpPost]
+        public IActionResult Excluir(int Indice)
+        {
+            // instanciando o objeto do tipo ViewModel
+            ExcluirViewModel viewModel = new ExcluirViewModel
+            {
+                Produtos = produtos,
+                Indice = Indice
+            };
+
+            ViewData["pagina"] = "Exclusão de produtos";
+            ViewData["mensagem"] = "Verifique os dados inseridos"; 
+            
+            // se o índice for válido
+            if (Indice >= 0 && Indice <= produtos.Count)
+            {
+                ViewData["mensagem"] = $"O produto de nome: {produtos[Indice].Nome} e índice {Indice} foi excluído com sucesso";
+
+                // exclui o produto da lista
+                produtos.RemoveAt(Indice);
+            }
+
+            return View(viewModel);
+        }
+
         public IActionResult Index()
         {
             // vou manter a lista aqui pois quero que ela seja recriada toda vez que alguém acesse a View Index
