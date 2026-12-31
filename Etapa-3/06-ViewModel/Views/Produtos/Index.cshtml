@@ -4,6 +4,11 @@
 <p>@ViewData["mensagem"]</p>
 <p>@ViewData["quantidadeProdutos"]</p>
 
+@if (Model.Produtos.Count > 0) // se houverem produtos
+{
+    <p>@ViewData["valorEstoque"]</p>
+}
+
 <!-- se não houver nenhum produto com o estoque baixo -->
 @if (Model.Produtos.Count > 0 && Model.IndicesEstoqueBaixo.Count == 0)
 {
