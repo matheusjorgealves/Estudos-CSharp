@@ -6,5 +6,6 @@
   <Project Path="../05-Models-Praticando/05-Models-Praticando.csproj" Id="daf96486-afe4-4e37-b348-c6ba4d3ca80c" />
   <Project Path="../05-Models/05-Models.csproj" Id="decac3be-9438-442a-91bc-b7c54e55abfd" />
   <Project Path="../06-ViewModel/06-ViewModel.csproj" Id="f6eff7aa-a9d4-450b-a9ee-46465333a6bf" />
+  <Project Path="../07-UsandoConteudosAprendidos/07-UsandoConteudosAprendidos.csproj" Id="c8dd5dc2-4602-412a-a36e-8a0d78ec9b81" />
   <Project Path="Etapa3-ASP.NETCoreMVC.csproj" />
 </Solution>
