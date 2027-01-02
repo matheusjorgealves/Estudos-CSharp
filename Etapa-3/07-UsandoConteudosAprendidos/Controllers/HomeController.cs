@@ -8,6 +8,9 @@ namespace _07_UsandoConteudosAprendidos.Controllers
     {
         public IActionResult Index()
         {
+            ViewData["pagina"] = "Página inicial";
+            ViewData["mensagem"] = "Esse site oferece funcionalidades de cadastramento e consulta de eventos e participantes";
+
             return View();
         }
 
