@@ -4,7 +4,12 @@ namespace _07_UsandoConteudosAprendidos.Controllers
 {
     public class ParticipantesController : Controller
     {
-        public IActionResult Index()
+        public IActionResult CadastrarParticipante()
+        {
+            return View();
+        }
+
+        public IActionResult ConsultarParticipantes()
         {
             return View();
         }
