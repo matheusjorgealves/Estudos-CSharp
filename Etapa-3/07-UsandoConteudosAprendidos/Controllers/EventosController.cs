@@ -1,5 +1,8 @@
 ﻿using _07_UsandoConteudosAprendidos.Models;
+using _07_UsandoConteudosAprendidos.ViewModels;
+using AspNetCoreGeneratedDocument;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace _07_UsandoConteudosAprendidos.Controllers
 {
@@ -16,9 +19,33 @@ namespace _07_UsandoConteudosAprendidos.Controllers
             return View();
         }
 
+        [HttpGet]
+        public IActionResult CadastrarEvento()
+        {
+            // id recebe a quantidade de eventos, essa não é a forma certa de fazer
+            int id = eventos.Count();
+
+            // instanciando o objeto da ViewModel
+            CadastrarEventoViewModel viewModel = new CadastrarEventoViewModel
+            {
+                Id = id
+            };
+
+            return View(viewModel);
+        }
+
         [HttpPost]
         public IActionResult CadastrarEvento(Evento evento)
         {
+            int id = eventos.Count();
+
+            // instanciando o objeto da ViewModel
+            CadastrarEventoViewModel viewModel = new CadastrarEventoViewModel
+            {
+                Id = id,
+                Evento = evento
+            };
+
             if (ModelState.IsValid)
             {
                 eventos.Add(evento);
@@ -26,7 +53,7 @@ namespace _07_UsandoConteudosAprendidos.Controllers
                 return RedirectToAction("ConsultarEventoEspecifico", evento);
             }
 
-            return View(evento);
+            return View(viewModel);
         }
 
         public IActionResult ConsultarEventos()
