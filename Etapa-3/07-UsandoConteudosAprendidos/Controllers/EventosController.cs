@@ -1,9 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using _07_UsandoConteudosAprendidos.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace _07_UsandoConteudosAprendidos.Controllers
 {
     public class EventosController : Controller
     {
+        // lista dos eventos
+        public static readonly List<Evento> eventos = [];
+
         public IActionResult Index()
         {
             ViewData["pagina"] = "Página inicial dos eventos e participantes";
@@ -12,9 +16,17 @@ namespace _07_UsandoConteudosAprendidos.Controllers
             return View();
         }
 
-        public IActionResult CadastrarEvento()
+        [HttpPost]
+        public IActionResult CadastrarEvento(Evento evento)
         {
-            return View();
+            if (ModelState.IsValid)
+            {
+                eventos.Add(evento);
+
+                return RedirectToAction("ConsultarEventoEspecifico", evento);
+            }
+
+            return View(evento);
         }
 
         public IActionResult ConsultarEventos()

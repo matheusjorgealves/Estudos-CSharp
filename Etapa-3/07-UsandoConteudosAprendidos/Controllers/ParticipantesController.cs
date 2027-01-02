@@ -1,12 +1,22 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using _07_UsandoConteudosAprendidos.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace _07_UsandoConteudosAprendidos.Controllers
 {
     public class ParticipantesController : Controller
     {
-        public IActionResult CadastrarParticipante()
+        // lista dos participantes
+        public static readonly List<Participante> participantes = [];
+
+        [HttpPost]
+        public IActionResult CadastrarParticipante(Participante participante)
         {
-            return View();
+            if (ModelState.IsValid)
+            {
+                participantes.Add(participante);
+            }
+
+            return View(participante);
         }
 
         public IActionResult ConsultarParticipantes()
