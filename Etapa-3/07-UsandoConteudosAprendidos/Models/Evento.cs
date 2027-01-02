@@ -48,13 +48,13 @@ namespace _07_UsandoConteudosAprendidos.Models
 
             foreach (Participante participante in participantes)
             {
-                if (participante.EventoComprado >= Id)
+                if (participante.EventoComprado == Id)
                 {
                     contadorParticipantes = contadorParticipantes + 1;
                 }
             }
 
-            if (contadorParticipantes == LimiteParticipantes)
+            if (contadorParticipantes >= LimiteParticipantes)
             {
                 eventoLotado = true;
                 return eventoLotado;

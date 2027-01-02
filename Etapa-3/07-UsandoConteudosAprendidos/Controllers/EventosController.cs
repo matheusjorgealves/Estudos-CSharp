@@ -23,29 +23,14 @@ namespace _07_UsandoConteudosAprendidos.Controllers
         public IActionResult CadastrarEvento()
         {
             // id recebe a quantidade de eventos, essa não é a forma certa de fazer
-            int id = eventos.Count();
+            int Id = eventos.Count();
 
-            // instanciando o objeto da ViewModel
-            CadastrarEventoViewModel viewModel = new CadastrarEventoViewModel
-            {
-                Id = id
-            };
-
-            return View(viewModel);
+            return View(Id);
         }
 
         [HttpPost]
         public IActionResult CadastrarEvento(Evento evento)
         {
-            int id = eventos.Count();
-
-            // instanciando o objeto da ViewModel
-            CadastrarEventoViewModel viewModel = new CadastrarEventoViewModel
-            {
-                Id = id,
-                Evento = evento
-            };
-
             if (ModelState.IsValid)
             {
                 eventos.Add(evento);
@@ -53,7 +38,7 @@ namespace _07_UsandoConteudosAprendidos.Controllers
                 return RedirectToAction("ConsultarEventoEspecifico", evento);
             }
 
-            return View(viewModel);
+            return View(evento);
         }
 
         public IActionResult ConsultarEventos()
